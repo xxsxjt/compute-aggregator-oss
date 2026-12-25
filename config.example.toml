@@ -1,0 +1,41 @@
+# 复制为 config.toml 后按需填写。凭证只放环境变量，不要写进本文件。
+# enabled = ["cnb","kaggle","codespaces","autodl","rainyun","cloudflare","railway","modal",
+#            "cloudstudio","modelscope","aistudio","openi","amd","colab"]
+
+[platforms.cnb]
+slug = "your-top-org"          # 顶级组织 slug，需 Master+；环境变量 CNB_TOKEN（scope group-resource:r）
+
+[platforms.codespaces]
+username = "your-github-login" # 环境变量 GITHUB_TOKEN（classic PAT）
+total_core_hours = 180         # 学生/Pro 180，Free 120
+total_storage_gb_month = 20
+
+[platforms.cloudflare]
+account_id = "your-account-id" # 环境变量 CLOUDFLARE_API_TOKEN（Account Analytics Read）
+daily_limit = 100000
+
+[platforms.autodl]
+# 环境变量 AUTODL_TOKEN（开发者 Token）
+[platforms.rainyun]
+# 环境变量 RAINYUN_API_KEY（新版 rainyun_pat_）
+[platforms.kaggle]
+# 需 pip install kaggle，环境变量 KAGGLE_API_TOKEN
+[platforms.railway]
+included_usd = 5               # 需 railway CLI 已登录
+[platforms.modal]
+included_usd = 30              # 环境变量 MODAL_TOKEN_ID / MODAL_TOKEN_SECRET，需 pip install modal
+
+# 登录态平台：手动录入文件（见 manual.example.json）或锚点抓取
+[platforms.cloudstudio]
+manual_file = "manual/cloudstudio.json"
+# scrape_url = "https://cloudstudio.net/..."   # 资源管理页，首跑确认
+# anchor = "剩余\\s*([\\d.]+)\\s*机时"
+# cookie_env = "CLOUDSTUDIO_COOKIE"
+[platforms.modelscope]
+manual_file = "manual/modelscope.json"
+[platforms.aistudio]
+manual_file = "manual/aistudio.json"
+[platforms.openi]
+manual_file = "manual/openi.json"
+[platforms.amd]
+manual_file = "manual/amd.json"

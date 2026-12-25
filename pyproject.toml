@@ -1,0 +1,21 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+[project]
+name = "compute-aggregator"
+version = "0.1.0"
+description = "多平台免费/低价云算力额度聚合入口（本地只读看板）"
+license = "AGPL-3.0-only"
+license-files = ["LICENSE"]
+requires-python = ">=3.11"
+classifiers = [
+  "Operating System :: OS Independent",
+  "Programming Language :: Python :: 3 :: Only",
+]
+dependencies = []
+[project.optional-dependencies]
+modal = ["modal"]
+[project.scripts]
+compute-aggregator = "compute_aggregator.cli:main"
+[tool.setuptools.packages.find]
+where = ["src"]
